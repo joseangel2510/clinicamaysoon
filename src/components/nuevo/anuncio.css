@@ -1,0 +1,163 @@
+/* Franja de anuncio (Anuncio.tsx). Va dentro de la cabecera fija, encima del menú. */
+:root {
+  --anuncio: 38px;
+}
+@media (max-width: 899.98px) {
+  :root {
+    --anuncio: 34px;
+  }
+}
+
+/* Todo el contenido baja lo que mide la franja. */
+body {
+  padding-top: var(--anuncio);
+}
+
+.anu {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--anuncio);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  color: var(--color-crema);
+  background:
+    radial-gradient(40% 180% at 18% 50%, rgba(224, 105, 79, 0.34), transparent 70%),
+    radial-gradient(34% 160% at 82% 50%, rgba(196, 122, 58, 0.28), transparent 70%),
+    var(--color-cacao);
+  box-shadow: inset 0 -1px 0 rgba(224, 105, 79, 0.35);
+}
+/* Un brillo que cruza la franja de vez en cuando. */
+.anu::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 30%;
+  background: linear-gradient(100deg, transparent, rgba(255, 236, 220, 0.16), transparent);
+  transform: translateX(-120%);
+  animation: anu-brillo 7s var(--ease-seda) 1.5s infinite;
+  pointer-events: none;
+}
+
+.anu__pista {
+  display: flex;
+  width: max-content;
+  animation: anu-corre 38s linear infinite;
+}
+.anu:hover .anu__pista {
+  animation-play-state: paused;
+}
+.anu__tramo {
+  display: flex;
+  flex-shrink: 0;
+}
+.anu__msj {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 26px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.anu__ciudad {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #f4b49c;
+}
+.anu__estrella {
+  margin-left: 16px;
+  font-size: 11px;
+  color: var(--color-coral);
+}
+.anu__pulso {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-coral);
+}
+.anu__pulso::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color-coral);
+  animation: anu-pulso 1.8s var(--ease-seda) infinite;
+}
+
+@keyframes anu-corre {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes anu-pulso {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+@keyframes anu-brillo {
+  0% {
+    transform: translateX(-120%);
+  }
+  40%,
+  100% {
+    transform: translateX(420%);
+  }
+}
+
+@media (max-width: 899.98px) {
+  .anu__msj {
+    font-size: 12px;
+    gap: 8px;
+    padding-inline: 18px;
+  }
+  .anu__ciudad {
+    font-size: 17px;
+  }
+  .anu__pista {
+    animation-duration: 26s;
+  }
+}
+
+/* Con movimiento reducido: el mensaje quieto, una sola vez y centrado. */
+@media (prefers-reduced-motion: reduce) {
+  .anu {
+    justify-content: center;
+  }
+  .anu__pista {
+    animation: none;
+    width: auto;
+  }
+  .anu__tramo + .anu__tramo,
+  .anu__msj + .anu__msj,
+  .anu__estrella {
+    display: none;
+  }
+  .anu::after,
+  .anu__pulso::after {
+    animation: none;
+    display: none;
+  }
+}
+
+/* La cabecera fija lleva la franja arriba; el menú queda debajo. */
+header.cab {
+  padding-top: calc(var(--anuncio) + 14px);
+}
+header.cab.cab--bajado {
+  padding-top: calc(var(--anuncio) + 10px);
+}
+/* Al bajar, la franja sale por arriba y el menú compacto queda a 10 px del borde. */
+header.cab.cab--bajado:not(.cab--oculto) {
+  transform: translateY(calc(-1 * var(--anuncio)));
+}

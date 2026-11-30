@@ -36,7 +36,8 @@ export function HeroSeda() {
         gsap
           .timeline({ scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true } })
           .to(".hs__arriba", { yPercent: -18, opacity: 0, ease: "none" }, 0)
-          .to(".hs__abajo, .hs__aut", { yPercent: -30, opacity: 0, ease: "none" }, 0);
+          .to(".hs__abajo, .hs__aut", { yPercent: -30, opacity: 0, ease: "none" }, 0)
+          .to(".hs__sello", { yPercent: -40, rotate: -24, opacity: 0, ease: "none" }, 0);
       }, el);
       ScrollTrigger.refresh();
     });
@@ -57,6 +58,24 @@ export function HeroSeda() {
           <em>Nuestra Ciencia</em>
         </h1>
       </div>
+
+      <aside className="hs__sello" aria-label="Autorización sanitaria U.48, Medicina Estética. Código 40143" data-h>
+        <svg viewBox="0 0 200 200" className="hs__sello-aro" aria-hidden="true">
+          <defs>
+            <path id="hs-aro" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+          </defs>
+          <text>
+            <textPath href="#hs-aro" startOffset="0" textLength="482" lengthAdjust="spacing">
+              Autorización sanitaria ✦ Cód. 40143 ✦ SEME ✦
+            </textPath>
+          </text>
+        </svg>
+        <span className="hs__sello-centro" aria-hidden="true">
+          <small>Autorización</small>
+          <b>U.48</b>
+          <small>Medicina estética</small>
+        </span>
+      </aside>
 
       <div className="hs__abajo">
         <p className="hs__sub" data-h>

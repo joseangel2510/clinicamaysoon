@@ -10,6 +10,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Boton } from "@/components/nuevo/Boton";
 import { scrollSuave } from "@/components/nuevo/Movimiento";
+import { Anuncio } from "@/components/nuevo/Anuncio";
 import { WA_CONSULTA } from "@/lib/mov";
 
 const services = [
@@ -110,6 +111,7 @@ export function Navbar({ sobreFoto = false }: { sobreFoto?: boolean }) {
           oculto && !servicios && !menu ? " cab--oculto" : ""
         }`}
       >
+        <Anuncio />
         <div className="cab__in">
           <Link href="/" aria-label="Maysoon — Inicio" className="cab__logo">
             <Image
