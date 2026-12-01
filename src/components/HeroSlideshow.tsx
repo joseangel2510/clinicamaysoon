@@ -9,8 +9,8 @@ import { ArtDirectedImage } from "@/components/ArtDirectedImage";
 // (en escritorio ocupa media pantalla a toda altura, formato vertical).
 const slides: { src: string; alt: string; mobileSrc?: string }[] = [
   {
-    src: "/images/team/equipo-maysoon-vertical.webp",
-    mobileSrc: "/images/team/equipo-maysoon-horizontal.webp",
+    src: "/images/nuevo/equipo-pasillo.webp",
+    mobileSrc: "/images/nuevo/equipo-recepcion.webp",
     alt: "Equipo de Maysoon en la sala de espera de la clínica",
   },
   { src: "/hero/dsc_9921.webp", alt: "Logo Maysoon en la recepción de la clínica" },

@@ -22,7 +22,7 @@ const areas: { img: string; nombre: string; fin?: string; texto: string; href: s
     href: "/por-que-maysoon",
   },
   {
-    img: "/images/team/equipo-maysoon-horizontal.webp",
+    img: "/images/nuevo/equipo-listones-2.webp",
     nombre: "Quiénes",
     fin: "Somos",
     texto: "Conoce al Dr. Daniel Sánchez Salvador y al equipo titulado de Maysoon.",
